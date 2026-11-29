@@ -62,7 +62,7 @@ window.SITE = {
     scholar:  'https://scholar.google.com/citations?user=yP1DmawAAAAJ&hl=ko',
     github:   'https://github.com/seungsukam',
     linkedin: '',            // ← paste your LinkedIn profile URL here
-    cv:       ''             // ← optional: e.g. 'files/cv.pdf'
+    cv:       'cv.pdf'       // CV PDF — copy the new build over cv.pdf to update
   },
 
   /* ── 3. Collaborations ──────────────────────────────────────────────────
@@ -154,8 +154,16 @@ window.SITE = {
    *  links: [{ label:'arXiv', href:'https://…' }]  — omit if none
    * -------------------------------------------------------------------- */
   publications: {
-    // Empty groups are skipped automatically — add a journal paper here later.
-    journal: [],
+    // Empty groups are skipped automatically.
+    journal: [
+      {
+        year:    '',
+        title:   'ASTRA: Unsupervised fault localization via attention shift in time-series using iTransformer',
+        authors: 'Kam, S.; Kang, T.; Kim, S.',
+        venue:   'Journal of the Korean Institute of Industrial Engineers',
+        kind:    'Accepted'
+      }
+    ],
 
     conference: [
       {
@@ -185,8 +193,8 @@ window.SITE = {
     underReview: [
       {
         year:    '',
-        title:   'ASTRA: Unsupervised fault localization via attention shift in time-series using iTransformer',
-        authors: 'Kam, S.; Kang, T.; Kim, S.',
+        title:   'A deep multi-survival learning framework for personalized dosing decision support using longitudinal biomarker data',
+        authors: 'Kam, S.; Shin, K.; Yoo, W.; Moon, J.; Kim, S.',
         venue:   'Under review'
       },
       {
@@ -197,8 +205,14 @@ window.SITE = {
       },
       {
         year:    '',
-        title:   'Machine learning method to detect changing states in quasar light curves. I. Online analysis of single-band light curves for stochastic changing states',
+        title:   'Machine learning method to detect changing states in quasar light curves. I. Online analysis of single-band light curves for deviation from typical variability',
         authors: 'Kam, S.; Shin, M.; Yoo, J.; Kim, S.',
+        venue:   'Under review'
+      },
+      {
+        year:    '',
+        title:   'Not everyone knows: Making policy-information reach an explicit assumption in generative agent-based modeling',
+        authors: 'Ko, J.; Kam, S.; Lee, H.; Kim, S.',
         venue:   'Under review'
       }
     ],
@@ -227,8 +241,15 @@ window.SITE = {
   talks: [
     {
       year:    '2026',
-      title:   'Deep learning framework for personalized antithyroid dose recommendation using dual survival models',
-      authors: 'Kam, S.; Shin, K.; Yoo, W.; Kim, S.',
+      title:   'Neural stochastic continuous delay differential equations for irregular astronomical time series classification',
+      authors: 'Kam, S.; Oh, Y.; Kim, S.',
+      venue:   'INFORMS Annual Meeting',
+      kind:    'Oral'
+    },
+    {
+      year:    '2026',
+      title:   'Deep learning framework for personalized antithyroid dose recommendation using survival models',
+      authors: 'Kam, S.; Shin, K.; Yoo, W.; Moon, J.; Kim, S.',
       venue:   'IISE Annual Conference & Expo',
       kind:    'Oral'
     },
@@ -243,13 +264,15 @@ window.SITE = {
       year:    '2025',
       title:   'Unsupervised root-cause localization via feature-level attention shifts in iTransformer',
       authors: 'Kam, S.; Kang, T.; Kim, S.',
-      venue:   'KIIE Fall Conference'
+      venue:   'KIIE Fall Conference',
+      kind:    'Oral'
     },
     {
       year:    '2025',
       title:   'Personalized survival modeling with event layer in deep learning-based competing risk analysis',
       authors: 'Kam, S.; Shin, K.; Yoo, W.; Kim, S.',
-      venue:   'KIIE Spring Conference'
+      venue:   'KIIE Spring Conference',
+      kind:    'Oral'
     },
     {
       year:    '2024',
@@ -285,6 +308,7 @@ window.SITE = {
       title:   'Optimal and personalized dose determination for patients with thyroid hormone disorders using deep learning-based survival analysis',
       authors: 'Kam, S.; Cho, J.; Shin, K.; Moon, J.; Kim, S.',
       venue:   'KIIE Fall Conference',
+      kind:    'Oral',
       links:   [{ label: 'DBpia', href: 'https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE11609748' }]
     },
     {
@@ -292,6 +316,7 @@ window.SITE = {
       title:   'Real-time detection of changing-state active galactic nuclei using a deep learning approach',
       authors: 'Kam, S.; Yoo, J.; Shin, M.; Kim, S.',
       venue:   'KIIE Spring Conference',
+      kind:    'Oral',
       links:   [{ label: 'Record', href: 'https://scholarworks.unist.ac.kr/handle/201301/74710' }]
     }
   ],
@@ -302,7 +327,7 @@ window.SITE = {
       term:   '2026',
       course: 'Probability and Statistics for Safety and Risk Data',
       role:   'Teaching Assistant',
-      org:    '2026 · Novatus AI Graduate School',
+      org:    'Spring 2026 · Novatus AI Graduate School',
       note:   ''
     },
     {
@@ -328,13 +353,70 @@ window.SITE = {
     // }
   ],
 
+  /* ── 7b. Projects & experience ──────────────────────────────────────────
+   *  Organizations are research collaborators, not employers.
+   *  Each group is skipped automatically when empty.
+   *  year : start year (used for sorting) · org : organization · period
+   * -------------------------------------------------------------------- */
+  experience: {
+    projects: [
+      {
+        year:  '2026',
+        title: 'Multi-class anomaly detection and remaining useful life prediction for UR robots',
+        org:   'HD Hyundai · Mar. 2026 – Present',
+        note:  'Time series models for multi-class anomaly detection, and time series foundation models (Chronos-2, MOMENT) for RUL prediction to support condition-based maintenance.'
+      },
+      {
+        year:  '2025',
+        title: 'LLM-based policy simulation and AI literacy learning path recommendation',
+        org:   'Library Data Research Center (LDRC) Consortium · Sep. 2025 – Present',
+        note:  'LLM-driven generative agent-based models that simulate policy scenarios on a library knowledge platform, and personalized learning paths for AI literacy education.'
+      },
+      {
+        year:  '2023',
+        title: 'Data-driven user engagement metrics for updatable home appliances',
+        org:   'LG Electronics · Jun. 2023 – May 2024',
+        note:  'A retention-based engagement metric from appliance activity data, using survival analysis where churn is never directly observed.'
+      },
+      {
+        year:  '2023',
+        title: 'Personalized dose determination for thyroid hormone disorders',
+        org:   'Thyroscope · 2023 – Dec. 2025',
+        note:  'Deep survival models on longitudinal patient data that estimate individualized outcomes across dose levels to recommend an initial dose.'
+      },
+      {
+        year:  '2022',
+        title: 'Real-time changing-state quasar detection',
+        org:   'Korea Astronomy and Space Science Institute (KASI) · 2022 – Dec. 2025',
+        note:  'Physics-based transformations and mixture density networks that flag quasars departing from typical variability for spectroscopic follow-up.'
+      }
+    ],
+    consulting: [
+      {
+        year:  '2026',
+        title: 'AI Transformation Program — proof-of-concept consulting',
+        org:   'Boomco · Aug. 2026 – Nov. 2026',
+        role:  'Consulting Assistant',
+        note:  'Problem definition and model formulation for inbound delivery delay prediction and supplier evaluation at a make-to-order manufacturer, with proof-of-concept proposals to guide AI adoption.'
+      }
+    ],
+    service: [
+      {
+        year:  '2023',
+        title: 'Lab Representative',
+        org:   'Data Analytics Lab, UNIST · 2023 – Jan. 2027 (expected)',
+        note:  'Managed laboratory servers and coordinated day-to-day laboratory operations.'
+      }
+    ]
+  },
+
   /* ── 8. Education & awards ──────────────────────────────────────────── */
   education: [
     {
       year:   '2022',
       title:  'Ph.D. (Integrated M.S./Ph.D.), Industrial Engineering',
       org:    'UNIST · 2022 – Present',
-      note:   'Advisor: Prof. Sungil Kim · Ph.D. Candidate since 2024'
+      note:   'Advisor: Prof. Sungil Kim · Ph.D. Candidate since 2024 · Expected graduation Sep. 2027'
     },
     {
       year:   '2015',

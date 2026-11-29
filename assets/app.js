@@ -146,6 +146,7 @@
     { id: 'work',         label: 'Work' },
     { id: 'publications', label: 'Publications' },
     { id: 'talks',        label: 'Talks' },
+    { id: 'projects',     label: 'Projects' },
     { id: 'teaching',     label: 'Teaching' }
   ];
 
@@ -159,6 +160,7 @@
 
   set('navActions',
     '<a class="btn btn-outline btn-sm" href="mailto:' + esc(P.email) + '">Email</a>' +
+    (L.cv ? '<a class="btn btn-outline btn-sm" href="' + esc(L.cv) + '"' + ext(L.cv) + '>CV</a>' : '') +
     (L.scholar ? '<a class="btn btn-primary btn-sm" href="' + esc(L.scholar) + '"' + ext(L.scholar) + '>Google Scholar</a>' : '') +
     '<button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle colour theme">' +
       '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">' +
@@ -348,6 +350,32 @@
       (talks.length ? talks.map(entry).join('') : emptyRow('Nothing here yet.')) +
     '</div>');
 
+  /* ----------------------------------------------------------- projects -- */
+  var EXP_GROUPS = [
+    { key: 'projects',   label: 'Research projects' },
+    { key: 'consulting', label: 'Consulting' },
+    { key: 'service',    label: 'Leadership & service' }
+  ];
+  var X = S.experience || {};
+  var expBody = '';
+  EXP_GROUPS.forEach(function (g) {
+    var list = byYear(X[g.key]);
+    if (!list.length) return;
+    expBody += subLabel(g.label, list.length) + list.map(function (e) {
+      return entry({ year: e.year, title: e.title, authors: e.org, venue: e.role, note: e.note, links: e.links });
+    }).join('');
+  });
+  set('projects',
+    '<div class="container">' +
+      '<div class="sec-head reveal">' +
+        '<div><p class="eyebrow">Experience</p>' +
+        '<h2 class="display-lg">Projects &amp; collaborations</h2></div>' +
+        (L.cv ? '<a class="btn-text" href="' + esc(L.cv) + '"' + ext(L.cv) +
+          '>Full CV (PDF) <span class="arw">&#8594;</span></a>' : '') +
+      '</div>' +
+      (expBody || emptyRow('Nothing here yet.')) +
+    '</div>');
+
   /* --------------------------------------------- teaching + education ---- */
   var teaching = byYear(S.teaching, 'term').map(function (t) {
     return entry({ year: t.term, title: t.course, authors: t.org, venue: t.role, note: t.note });
@@ -386,6 +414,7 @@
         }).join('') + '</div>' +
         '<div class="about-cta">' +
           '<a class="btn btn-primary" href="#publications">See publications</a>' +
+          (L.cv ? '<a class="btn btn-outline" href="' + esc(L.cv) + '"' + ext(L.cv) + '>Download CV</a>' : '') +
           (L.scholar ? '<a class="btn-text" href="' + esc(L.scholar) + '"' + ext(L.scholar) +
             '>Google Scholar <span class="arw">&#8594;</span></a>' : '') +
         '</div>' +
